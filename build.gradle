@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'me.champeau.jmh' version '0.7.2'
+}
+
+group = 'com.javalab'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// ------------------------------------------------------------
+// JMH 벤치마크 설정
+// ------------------------------------------------------------
+jmh {
+    warmupIterations = 5
+    iterations = 5
+    fork = 2
+    resultFormat = 'CSV'
+    resultsFile = file("$buildDir/reports/jmh/results.csv")
+}
+
+// 사용법:
+//   1. ./gradlew jmhJar                                     (코드 바뀔 때마다 재빌드)
+//   2. java -jar build/libs/java-lab-1.0.0-jmh.jar <클래스명>  (실험별로 반복 실행)
+// 결과 CSV 위치: build/reports/jmh/results.csv
